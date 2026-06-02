@@ -1,0 +1,81 @@
+Metadata-Version: 2.4
+Name: napari-UniSPAC
+Version: 1.1.0
+Summary: A Unified Segmentation framework for Proofreading and Annotation in Connectomics (UniSPAC)!
+Home-page: https://github.com/ddd9898/UniSPAC
+Classifier: Framework :: napari
+License-File: LICENSE
+Requires-Dist: napari
+Dynamic: license-file
+
+# napari-UniSPAC
+The napari plugin for UniSPAC [A Unified Segmentation framework for Proofreading and Annotation in Connectomics]. UniSPAC provides interactive 3D neuron segmentation. Neuron segmentation, proofreading and tracking can be done with just mouse clicks, which is much more efficient than existing tools.
+
+## Requirements
+
+A system with enough GPU memory and pytorch installed. The size of the GPU memory is related to the size of the vEM image that can be processed. For  `test_roi1_sub_z0-100.tiff` with a shape of 800x800x100, the recommended minimum GPU memory is 12GB.
+
+## Installation
+
+Step 1: install napari via pip:
+
+```shell
+pip install -U 'napari[all]'
+```
+
+Step 2: install `napari-UniSPAC`
+
+```shell
+git clone https://github.com/ddd9898/napari-UniSPAC.git
+cd napari-UniSPAC
+pip install -e .
+```
+
+Step 3: prepare a checkpoint folder
+
+Open the UniSPAC checkpoint folder in OneDrive:
+
+```text
+https://1drv.ms/f/c/88a3ba3c5aa53eeb/IgBDDnxcSN9QRKU-3jNDaBF4AdMLvpbbU3FTvKO2ngsWDlQ?e=XtkNDe
+```
+
+Download the 4 checkpoint files under the `leave-human-out` experiment and put them in one local folder:
+
+- the ACRLSDneo 2D backbone checkpoint
+- the UniSPAC/segEM 2D checkpoint
+- the ACRLSDneo 3D backbone checkpoint
+- the UniSPAC/segEM 3D checkpoint
+
+When you click `Load from folder` in napari, choose that local checkpoint folder. If your checkpoints live elsewhere, you can also set `NAPARI_UNISPAC_CHECKPOINT_DIR=/path/to/checkpoints`.
+
+The default model entry is `UniSPAC (human test)`. The plugin will look for one of the following 2D checkpoints:
+
+```text
+segEM2d_leaveout_human_holdoutVal16_neo_wb1.0_wd1.0_wbd0.3_Best_in_val.model
+segEM2d_human_test_Best_in_val.model
+```
+
+and one of the following 3D checkpoints:
+
+```text
+segEM3d_trace_leaveout_human_holdoutVal16_neo_wb1.0_wd1.0_wbd0.3_Best_in_val.model
+segEM3d_trace_human_test_Best_in_val.model
+```
+
+Step 4: run napari:
+
+```shell
+napari
+```
+
+The plugin does not auto-download weights. The default workflow is to download checkpoints manually from OneDrive, then choose the local checkpoint folder in napari. After that, the plugin searches checkpoints in this order:
+
+```text
+$NAPARI_UNISPAC_CHECKPOINT_DIR
+<installed package>/checkpoints
+<repo root>/checkpoints
+<python install prefix>/checkpoints
+<current working directory>/checkpoints
+```
+
+If only the 2D checkpoint is available, the plugin can still run 2D inference. 3D tracing is disabled until a matching 3D checkpoint is provided.

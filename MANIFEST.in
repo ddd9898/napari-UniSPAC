@@ -1,5 +1,6 @@
 include LICENSE
 include README.md
+recursive-include checkpoints *.model
 
 recursive-exclude * __pycache__
 recursive-exclude * *.py[co]

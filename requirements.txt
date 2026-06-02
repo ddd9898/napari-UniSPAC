@@ -1,0 +1,16 @@
+# napari-UniSPAC runtime dependencies (conda env e.g. unispac, Python 3.9+)
+#
+# PyTorch: install the build that matches your CUDA/CPU from https://pytorch.org/
+#   (this file does not pin torch — use conda or pip per your GPU stack)
+
+napari[all]>=0.4.19
+numpy>=1.20
+scipy>=1.7
+scikit-image>=0.19
+superqt>=0.4.0
+
+# Affinity → waterz agglomeration (must be a git install or full git clone — NOT GitHub ZIP)
+git+https://github.com/funkey/waterz.git
+
+# Local plugin (from repo root):
+#   pip install -e .
