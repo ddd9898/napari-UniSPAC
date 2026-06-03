@@ -94,16 +94,7 @@ In napari:
 - `README.md`: installation and usage instructions
 - `LICENSE`: software license
 
-Reference scripts and local experimental files may be present in development copies of the repository, but they are not required to run the napari plugin.
-
-## Data and Model Availability
-
-Pretrained UniSPAC checkpoints are distributed separately through the OneDrive link above. Example image data and additional experiment outputs are not bundled with the Python package.
-
 ## Citation
 
 If you use UniSPAC or this napari plugin in a publication, please cite the associated UniSPAC manuscript or repository. Citation details will be updated here when the final reference is available.
 
-## License
-
-This project is distributed under the terms described in `LICENSE`.
